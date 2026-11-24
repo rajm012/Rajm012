@@ -156,7 +156,10 @@ Studied NP-complete classes, formal reductions and approximation, decomposing ha
 
 **Education:** B.Tech Mathematics & Computing, IIT Mandi, 2023–2027 · **CGPA 8.73/10**. Coursework includes DSA, linear algebra, optimisation, mathematical modelling, ML, deep learning, ODEs/PDEs, probability and statistics, computer networks and quantitative finance.
 
-**Certifications:** [Machine Learning](public/certificates/Coursera-ML.pdf), Coursera / Andrew Ng · [Quantum Computing](public/certificates/Coursera-QC.pdf), Coursera · [Dynamic Programming](public/certificates/Coursera-DP.pdf), Coursera.
+**Certifications:** 
+- [Machine Learning](public/certificates/Coursera-ML.pdf) Coursera
+- [Quantum Computing](public/certificates/Coursera-QC.pdf) Coursera
+- [Dynamic Programming](public/certificates/Coursera-DP.pdf), Coursera
 
 **Away from the terminal:** Hindi sahitya, philosophy, films, music, running and cycling. English / Hindi.
 
