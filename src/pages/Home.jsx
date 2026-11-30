@@ -11,7 +11,6 @@ import { useTitle } from '../lib/hooks';
 
 export default function Home() {
   useTitle();
-  const paper = papers[0];
 
   return (
     <>
@@ -73,11 +72,11 @@ export default function Home() {
       {/* Now */}
       <section className="border-y border-line bg-surface/60">
         <div className="container grid gap-6 py-8 md:grid-cols-[8rem_1fr]">
-          <p className="eyebrow pt-0.5">Currently</p>
+          <h2 className="eyebrow pt-0.5">Ongoing works</h2>
           <ul className="grid gap-x-10 gap-y-4 md:grid-cols-3">
             {now.map((n) => (
               <li key={n.label}>
-                <p className="font-mono text-[11px] text-accent">{n.label}</p>
+                <Link to={n.to} className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">{n.label}<Icon name="arrow" size={13} /></Link>
                 <p className="mt-1 text-[14.5px] leading-relaxed text-fg/85">{n.text}</p>
               </li>
             ))}
@@ -85,57 +84,36 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="container pt-20 sm:pt-24">
+        <SectionHead title="Selected research" to="/research" action="All research" />
+        <div className="grid gap-5 md:grid-cols-2">
+          {papers.map((paper) => (
+            <article key={paper.slug} className="card flex flex-col p-6 sm:p-8">
+              <h3 className="text-2xl">{paper.name}</h3>
+              <p className="mt-2 text-sm font-medium text-accent">{paper.review}</p>
+              <p className="my-4 flex-1 text-[15px] leading-relaxed text-muted">{paper.summary}</p>
+              {paper.links.paper ? (
+                <a href={paper.links.paper} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 self-start text-sm font-medium hover:text-accent">
+                  <Icon name="paper" size={15} /> Read preprint
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2 text-sm text-muted"><Icon name="lock" size={14} /> Private manuscript and code</span>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Projects */}
       <section className="container pt-20 sm:pt-24">
         <SectionHead eyebrow="Projects" title="Selected work" to="/projects" action={`All ${projects.length} projects`} />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.map((p) => (
+          {featuredProjects.slice(0, 3).map((p) => (
             <li key={p.slug}>
               <ProjectCard project={p} />
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Research */}
-      <section className="container pt-20 sm:pt-24">
-        <SectionHead eyebrow="Research" title="Selected research" to="/research" action="All research" />
-        <article className="card grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_15rem] lg:gap-12">
-          <div>
-            <p className="eyebrow">
-              {paper.status} · {paper.year}
-            </p>
-            <h3 className="mt-3 text-[1.45rem] leading-snug sm:text-[1.7rem]">{paper.title}</h3>
-            <p className="mt-2 text-sm text-muted">
-              {paper.authors.map((a, i) => (
-                <span key={a}>
-                  {i > 0 && ', '}
-                  <span className={a === profile.name ? 'font-medium text-fg' : ''}>{a}</span>
-                </span>
-              ))}
-            </p>
-            <p className="mt-4 max-w-prose text-[15px] text-muted">{paper.summary}</p>
-          </div>
-          <div className="flex flex-col justify-between gap-6 border-line lg:border-l lg:pl-8">
-            <dl className="grid grid-cols-3 gap-4 lg:grid-cols-1">
-              {[
-                ['40', 'nanofluid cases'],
-                ['1.6%', 'velocity error'],
-                ['0', 'labelled data'],
-              ].map(([v, k]) => (
-                <div key={k}>
-                  <dt className="sr-only">{k}</dt>
-                  <dd className="font-serif text-3xl leading-none">{v}</dd>
-                  <dd className="mt-1 font-mono text-[11px] text-muted">{k}</dd>
-                </div>
-              ))}
-            </dl>
-            <a href={paper.links.paper} target="_blank" rel="noopener noreferrer" className="btn self-start">
-              <Icon name="paper" size={15} />
-              Read on arXiv
-            </a>
-          </div>
-        </article>
       </section>
 
       {/* Experience + highlights */}
@@ -172,7 +150,7 @@ export default function Home() {
           <div>
             <h2 className="text-[1.75rem] leading-tight sm:text-3xl">Working on something hard?</h2>
             <p className="mt-2 max-w-prose text-muted">
-              I’m open to software development and deep learning roles, and collaborations in computer vision and scientific computing.
+              I'm open to roles in software development, deep learning and quantitative finance, and collaborations in scientific computing.
             </p>
           </div>
           <Link to="/contact" className="btn btn-primary shrink-0">

@@ -5,6 +5,7 @@ import Icon from './Icon';
 export function ProjectLinks({ project, className = '' }) {
   const { links = {}, private: isPrivate, fork, gallery } = project;
   const items = [
+    links.writeup && { href: links.writeup, label: 'Write-up', icon: 'paper' },
     links.paper && { href: links.paper, label: 'Paper', icon: 'paper' },
     !isPrivate && links.code && { href: links.code, label: 'Code', icon: 'github' },
     links.demo && { href: links.demo, label: 'Live', icon: 'external' },
@@ -56,7 +57,7 @@ export default function ProjectCard({ project }) {
         {image ? (
           <img
             src={image}
-            alt={`${title} screenshot`}
+            alt={project.imageAlt || `${title} screenshot`}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
@@ -92,14 +93,14 @@ export default function ProjectCard({ project }) {
 }
 
 export function ProjectRow({ project }) {
-  const { title, year, category, summary, stack = [], image } = project;
+  const { title, year, category, summary, stack = [], image, status, review } = project;
   return (
     <li className="grid gap-x-6 gap-y-2 border-b border-line py-5 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_auto]">
       <div className="flex items-start gap-3">
         {image && (
           <img
             src={image}
-            alt={`${title} preview`}
+            alt={project.imageAlt || `${title} preview`}
             width="80"
             height="50"
             loading="lazy"
@@ -110,12 +111,13 @@ export function ProjectRow({ project }) {
         <div className="min-w-0">
           <h3 className="font-sans text-[15px] font-semibold leading-snug">{title}</h3>
           <p className="eyebrow mt-1">
-            {category} · {year}
+            {category} · {year}{status && ` · ${status}`}
           </p>
         </div>
       </div>
       <div className="min-w-0">
         <p className="text-[14.5px] text-muted">{summary}</p>
+        {review && <p className="mt-1 text-sm text-accent">{review}</p>}
         <p className="mt-1.5 font-mono text-[11px] text-subtle">{stack.join(' · ')}</p>
       </div>
       <ProjectLinks project={project} className="sm:justify-end sm:pt-0.5" />

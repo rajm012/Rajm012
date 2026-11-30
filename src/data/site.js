@@ -1,10 +1,10 @@
 export const profile = {
   name: 'Raj Maurya',
   handle: 'rajm012',
-  role: 'Software Developer · Deep Learning Engineer',
-  headline: 'I build software and deep learning models.',
+  role: 'Software development · Deep learning · Quantitative finance',
+  headline: 'I build software and model fluids and markets.',
   intro:
-    'Final-year Mathematics & Computing student at IIT Mandi. I build full-stack products, backend systems and desktop tools, and develop deep learning models for computer vision and scientific computing. My research in physics-informed neural networks connects model design with differential equations.',
+    'I`m a final-year Mathematics & Computing student at IIT Mandi. I build web and Linux apps, use neural networks to study fluid dynamics, and work on quantitative finance, from hedging derivatives to modelling Indian equities.',
   location: 'Mandi, Himachal Pradesh, India',
   email: 'rajmahimaurya@gmail.com',
   resume: '/Raj-Maurya-Resume.pdf',
@@ -18,16 +18,19 @@ export const profile = {
 
 export const now = [
   {
-    label: 'Software',
-    text: 'VerseFlow, synchronized Linux lyrics; Desktop Buddy and EXOCORTEX, a personal knowledge bank.',
+    label: 'Ongoing research',
+    text: 'Can one model predict flow across different artery geometries? Can a phone camera read soil infos?',
+    to: '/research#ongoing',
   },
   {
-    label: 'Deep learning',
-    text: 'SAGE-PINN and SAFE-PINN — physics-informed deep learning for fluid dynamics, both under review.',
+    label: 'Quantitative finance',
+    text: 'I`m testing neural-network superhedges and building Trade, a chart-pattern detector for Indian equities.',
+    to: '/projects#ongoing',
   },
   {
-    label: 'Quant',
-    text: 'Neuro-Trade for Indian market dynamics and neural-network superhedging experiments.',
+    label: 'Software & competitions',
+    text: 'I`m building EXOCORTEX and working on two Kaggle challenges, Santa and Name-That-LLM.',
+    to: '/projects#ongoing',
   },
 ];
 
@@ -47,8 +50,8 @@ export const experience = [
     org: 'IIT Mandi, with Dr. Doyel Pandey',
     period: '2026 — now',
     points: [
-      'First author of SAGE-PINN (arXiv 2610.10449), a singularity-free PINN for axisymmetric multiphysics flow, under review at the Journal of Computational Physics.',
-      'Co-author of SAFE-PINN for electroosmotic flow in nanochannels, under review at Physics of Fluids (special issue).',
+      'First author of SAGE-PINN (arXiv 2610.10449), a singularity-free PINN for axisymmetric multiphysics flow, under review at Journal of Computational Physics since 8 October 2026.',
+      'Co-author of SAFE-PINN for electroosmotic flow in nanochannels, under review at Physics of Fluids since 30 October 2026.',
     ],
   },
   {
@@ -70,7 +73,7 @@ export const experience = [
 
 export const achievements = [
   { title: 'AMEX CodeStreet 2026 — Finalist', detail: 'Top 6 teams nationally with JourneySync, a real-time journey-stitching platform.' },
-  { title: 'Two deep learning papers under review', detail: 'SAGE-PINN at Journal of Computational Physics; SAFE-PINN at Physics of Fluids.' },
+  { title: 'Two deep learning papers under review', detail: 'SAGE-PINN at Journal of Computational Physics and SAFE-PINN at Physics of Fluids.' },
   { title: 'C-TAEA replication', detail: 'Full re-implementation of an IEEE TEVC constrained multi-objective algorithm.' },
   { title: 'Portable oxygen concentrator', detail: 'IoT-enabled prototype for low-resource settings.' },
 ];
@@ -133,4 +136,4 @@ export const certificates = [
   { title: 'Winter Research Internship', issuer: 'IIT Mandi', file: '/certificates/Internship-GauravSood.webp' },
 ];
 
-export const interests = ['Films & series', 'Hindi sahitya', 'Philosophy', 'Psychology', 'Running', 'Cycling', 'Travel', 'Music'];
+export const interests = ['Films & series', 'Literature', 'Philosophy', 'Psychology', 'Running', 'Cycling', 'Travel', 'Music'];

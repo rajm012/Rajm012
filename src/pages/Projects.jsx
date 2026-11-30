@@ -3,11 +3,11 @@ import Icon from '../components/Icon';
 import ProjectCard, { ProjectRow } from '../components/ProjectCard';
 import ProjectGallery from '../components/ProjectGallery';
 import { PageHead } from '../components/Section';
-import { categories, featuredProjects, projects, projectYears, repositoryStats } from '../data/projects';
+import { categories, completedApps, featuredProjects, ongoingProjects, projects, projectYears } from '../data/projects';
 import { profile } from '../data/site';
 import { useTitle } from '../lib/hooks';
 
-const galleryProjects = projects.filter((project) => project.gallery?.length);
+const galleryProjects = completedApps.filter((project) => project.gallery?.length);
 
 export default function Projects() {
   useTitle('Projects');
@@ -27,16 +27,15 @@ export default function Projects() {
       .filter(
         (p) =>
           !q ||
-          [p.title, p.repository, p.summary, p.category, ...(p.stack || [])].join(' ').toLowerCase().includes(q),
+          [p.title, p.repository, p.summary, p.category, p.status, ...(p.stack || [])].join(' ').toLowerCase().includes(q),
       )
       .sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category) || b.year - a.year);
   }, [category, query]);
 
   return (
     <div className="container">
-      <PageHead eyebrow={`${repositoryStats.total} repositories · ${projectYears[0]} — ${projectYears.at(-1)}`} title="Things I’ve built">
-        Research code, products and the small tools I made because I needed them. Browse all {repositoryStats.public}{' '}
-        public and {repositoryStats.private} private repositories below, starting with a few highlights.
+      <PageHead eyebrow={`${projects.length} projects · ${projectYears[0]} — ${projectYears.at(-1)}`} title="Things I’ve built">
+        Research code, products and the small tools I made because I needed them. Explore the <a className="link" href="#ongoing">ongoing work</a>, <a className="link" href="#completed">completed Linux apps</a> or <a className="link" href="#all">search the catalog</a>.
       </PageHead>
 
       <section aria-labelledby="featured">
@@ -52,13 +51,25 @@ export default function Projects() {
         </ul>
       </section>
 
-      {galleryProjects.map((project) => <ProjectGallery key={project.slug} project={project} />)}
+      <section aria-labelledby="ongoing" className="pt-16">
+        <h2 id="ongoing" className="scroll-mt-24 text-3xl">Ongoing work</h2>
+        <ul className="mt-5 border-t border-line">
+          {ongoingProjects.map((project) => <ProjectRow key={project.slug} project={project} />)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="completed" className="pt-16">
+        <h2 id="completed" className="scroll-mt-24 text-3xl">Completed Linux apps</h2>
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+          {completedApps.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
+        </ul>
+      </section>
 
       <section aria-labelledby="all" className="pt-20">
         <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="eyebrow mb-2">Repository archive</p>
-            <h2 id="all" className="text-[1.75rem] leading-tight sm:text-3xl">
+            <p className="eyebrow mb-2">Catalog</p>
+            <h2 id="all" className="scroll-mt-24 text-[1.75rem] leading-tight sm:text-3xl">
               All projects
             </h2>
           </div>
@@ -69,7 +80,7 @@ export default function Projects() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name or stack"
+              placeholder="Search by name, stack or status"
               className="field rounded-full pl-10"
             />
           </label>
@@ -83,7 +94,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => setCategory(c)}
                 aria-pressed={category === c}
-                aria-label={`${c}, ${counts[c] || 0} repositories`}
+                aria-label={`${c}, ${counts[c] || 0} projects`}
                 className={`whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
                   category === c
                     ? 'border-fg bg-fg text-bg'
@@ -100,7 +111,7 @@ export default function Projects() {
         </div>
 
         <p className="mb-3 mt-3 font-mono text-[11px] text-muted" role="status" aria-live="polite">
-          Showing {shown.length} of {projects.length} repositories
+          Showing {shown.length} of {projects.length} projects
         </p>
 
         {shown.length ? (
@@ -126,6 +137,8 @@ export default function Projects() {
           .
         </p>
       </section>
+
+      {galleryProjects.map((project) => <ProjectGallery key={project.slug} project={project} />)}
     </div>
   );
 }

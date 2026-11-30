@@ -1,7 +1,5 @@
 const gh = (repository) => `https://github.com/rajm012/${repository}`;
 
-// One entry per owned repository, checked against GitHub on 2026-11-08.
-// Private repositories have descriptive entries without source links.
 export const categories = ['Research', 'Quant', 'AI & ML', 'Full-stack', 'Security', 'Tools', 'Coursework'];
 
 export const projects = [
@@ -36,6 +34,20 @@ export const projects = [
     private: false,
   },
   {
+    slug: 'nfl-kaggle',
+    repository: 'nfl-kaggle',
+    image: '/projects/nfl-big-data-bowl.webp',
+    imageAlt: 'NFL Big Data Bowl write-up cover comparing the paths of two receivers',
+    title: 'NFL Big Data Bowl',
+    year: 2026,
+    category: 'AI & ML',
+    featured: true,
+    summary: 'Do NFL Combine movement measurements help predict regular-season performance? Across nine planned comparisons, the tracking data showed no clear improvement over the baseline predictions.',
+    stack: ['Python', 'Jupyter', 'Sports analytics'],
+    links: { writeup: 'https://github.com/rajm012/nfl-kaggle/blob/main/writeup/writeup.md' },
+    private: false,
+  },
+  {
     slug: 'ctaea',
     repository: 'CTAEA-Implementation',
     title: 'C-TAEA Optimisation',
@@ -66,8 +78,7 @@ export const projects = [
     title: 'VerseFlow',
     year: 2026,
     category: 'Tools',
-    featured: true,
-    badge: 'Linux desktop · Live',
+    status: 'Completed',
     summary:
       'Animated lyrics that follow music playing on Linux through MPRIS, with karaoke highlighting, three display styles and tray controls. A Linux adaptation of Constelyric.',
     stack: ['Python', 'PyQt6', 'MPRIS', 'D-Bus'],
@@ -91,7 +102,7 @@ export const projects = [
   },
   {
     slug: 'sage-pinn',
-    repository: 'Stenosis-On-Polar-Coords',
+    review: 'Under review at Journal of Computational Physics since 8 October 2026',
     title: 'SAGE-PINN',
     year: 2026,
     category: 'Research',
@@ -104,14 +115,13 @@ export const projects = [
   },
   {
     slug: 'eof-pinn',
-    repository: 'POF-Comp',
+    review: 'Under review at Physics of Fluids since 30 October 2026',
     title: 'SAFE-PINN · Electroosmotic Flow',
     year: 2026,
     category: 'Research',
     summary:
-      'Singularity-free PINN for coupled Poisson–Nernst–Planck and Stokes electroosmotic flow in cylindrical nanochannels with varying wall zeta potential. Manuscript under review.',
+      'Singularity-free PINN for coupled Poisson-Nernst-Planck and Stokes electroosmotic flow in cylindrical nanochannels with varying wall zeta potential.',
     stack: ['PyTorch', 'COMSOL'],
-    image: '/projects/SAFE-PINN.png',
     private: true,
   },
   {
@@ -138,15 +148,46 @@ export const projects = [
   },
   {
     slug: 'paper-devices',
-    repository: 'Paper-Devices',
-    title: 'Paper-Based Soil Analysis',
+    title: 'Chip on Paper',
     year: 2026,
     category: 'Research',
     summary:
       'Early research into paper-based nutrient tests read by a smartphone camera, combining color references, assay chemistry and image analysis for soil screening.',
     stack: ['Colorimetry', 'Smartphone imaging', 'Literature review'],
     private: true,
-    status: 'Research in progress',
+    status: 'Ongoing research',
+  },
+  {
+    slug: 'sage-operator',
+    title: 'SAGE-Operator',
+    year: 2026,
+    category: 'Research',
+    summary: 'I`m testing whether a single model can reconstruct flow and heat transfer through an artery across different inlet conditions and geometries. This extends SAGE-PINN beyond training a separate model for each case.',
+    stack: ['PyTorch', 'Operator learning'],
+    private: true,
+    status: 'Ongoing research',
+  },
+  {
+    slug: 'kaggle-santa',
+    repository: 'Kaggle-santa',
+    title: 'Kaggle Santa · The Elf Calculator',
+    year: 2026,
+    category: 'AI & ML',
+    summary: 'I`m searching for shorter sequences of arithmetic instructions that solve the Elf Calculator puzzles in Kaggle`s Santa 2026 competition.',
+    stack: ['Python', 'Combinatorial optimisation'],
+    private: true,
+    status: 'Ongoing',
+  },
+  {
+    slug: 'name-that-llm',
+    repository: 'name-that-llm',
+    title: 'Name That LLM',
+    year: 2026,
+    category: 'AI & ML',
+    summary: 'I`m testing how reliably a classifier can identify which language model wrote a passage when the prompt is new to the classifier.',
+    stack: ['Python', 'NLP', 'Model attribution'],
+    private: true,
+    status: 'Ongoing',
   },
   {
     slug: 'superhedging',
@@ -158,12 +199,13 @@ export const projects = [
       'Replication and extension of neural-network approximation for superhedging prices, with time-zero pricing experiments and reproducibility checks. Dynamic-method validation is ongoing.',
     stack: ['Python', 'Neural networks', 'Stochastic finance'],
     private: true,
-    status: 'In progress',
+    status: 'Ongoing',
   },
   {
     slug: 'pattern-scanner',
     repository: 'Trade',
-    title: 'Pattern Scanner',
+    title: 'Trade · NSE pattern Detector',
+    status: 'Ongoing',
     year: 2026,
     category: 'Quant',
     summary:
@@ -213,6 +255,7 @@ export const projects = [
     slug: 'exocortex',
     repository: 'EXOCORTEX',
     title: 'EXOCORTEX',
+    status: 'Ongoing',
     year: 2026,
     category: 'Full-stack',
     summary:
@@ -326,6 +369,7 @@ export const projects = [
     slug: 'desktop-buddy',
     repository: 'Desktop-Buddy',
     title: 'Desktop Buddy',
+    status: 'Completed',
     year: 2026,
     category: 'Tools',
     summary:
@@ -413,9 +457,7 @@ export const projects = [
 }));
 
 export const featuredProjects = projects.filter((project) => project.featured);
-export const repositoryStats = {
-  total: projects.length,
-  public: projects.filter((project) => !project.private).length,
-  private: projects.filter((project) => project.private).length,
-};
+export const completedApps = projects.filter((project) => project.status === 'Completed');
+export const ongoingProjects = projects.filter((project) => project.status === 'Ongoing');
+export const ongoingResearch = projects.filter((project) => project.status === 'Ongoing research');
 export const projectYears = [...new Set(projects.map((project) => project.year))].sort();

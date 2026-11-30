@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ongoingResearch } from '../data/projects';
 import Icon from '../components/Icon';
 import { PageHead } from '../components/Section';
 import { interestsResearch, papers, studies } from '../data/research';
@@ -24,9 +26,8 @@ export default function Research() {
   useTitle('Research');
   return (
     <div className="container">
-      <PageHead eyebrow="Research" title="Neural networks that respect the physics">
-        I work on physics-informed neural networks — models trained on the governing equations themselves rather than
-        on labelled data — mostly for flow and heat transfer, and occasionally for markets.
+      <PageHead eyebrow="Research" title="Research in Fluid Dynamics and Quantitative Finance">
+        I use Neural networks to study flow and heat transfer. In Quantitative finance, I work on stochastic models of Indian equities and on pricing superhedges with neural networks.
       </PageHead>
 
       <section aria-labelledby="papers">
@@ -35,23 +36,13 @@ export default function Research() {
         </h2>
         <ol className="space-y-5">
           {papers.map((p) => (
-            <li key={p.slug} className="card grid items-start gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem]">
+            <li key={p.slug} className={`card grid items-start gap-6 p-6 sm:p-8 ${p.image ? 'md:grid-cols-[minmax(0,1fr)_15rem]' : ''}`}>
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
-                      p.status === 'Preprint' ? 'bg-accent-soft text-accent' : 'border border-line text-muted'
-                    }`}
-                  >
-                    {p.status}
-                  </span>
-                  <span className="font-mono text-[11px] text-muted">{p.year}</span>
-                </div>
                 <h3 className="mt-3 max-w-3xl text-[1.4rem] leading-snug sm:text-[1.65rem]">{p.title}</h3>
                 <p className="mt-2 text-sm text-muted">
                   <Authors list={p.authors} />
                 </p>
-                <p className="mt-1 text-sm italic text-muted">{p.venue}</p>
+                <p className="mt-1 text-sm italic text-muted">{p.review}</p>
                 <p className="mt-4 max-w-prose text-[15px] text-muted">{p.summary}</p>
                 {p.links.paper ? (
                   <div className="mt-5 flex flex-wrap gap-3">
@@ -67,7 +58,7 @@ export default function Research() {
                 ) : (
                   <p className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
                     <Icon name="lock" size={12} />
-                    Full manuscript and code are not publicly available
+                    Private manuscript and code
                   </p>
                 )}
               </div>
@@ -103,6 +94,19 @@ export default function Research() {
             {bibtex}
           </pre>
         </details>
+      </section>
+
+      <section aria-labelledby="ongoing" className="pt-16">
+        <h2 id="ongoing" className="scroll-mt-24 text-3xl">Ongoing research</h2>
+        <ul className="mt-5 grid gap-5 md:grid-cols-2">
+          {ongoingResearch.map((project) => (
+            <li key={project.slug} className="border-t border-line pt-5">
+              <h3 className="text-xl">{project.title}</h3>
+              <p className="mt-2 text-[15px] text-muted">{project.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-muted">Both studies are private and in progress. <Link to="/contact" className="link">Get in touch for more information.</Link></p>
       </section>
 
       <section aria-labelledby="studies" className="pt-20">

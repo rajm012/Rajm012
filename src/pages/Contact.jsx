@@ -24,7 +24,7 @@ export default function Contact() {
   return (
     <div className="container">
       <PageHead eyebrow="Contact" title="Let’s talk">
-        Software development and deep learning roles, collaborations or a hard problem — email is fastest, and the form below lands in the same inbox.
+        For software, deep learning and quantitative finance roles, or to discuss my ongoing research, send me an email or use the form below.
       </PageHead>
 
       <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">

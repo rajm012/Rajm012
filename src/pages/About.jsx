@@ -1,4 +1,5 @@
 import portrait from '../assets/portrait.webp';
+import GitHubActivity from '../components/GitHubActivity';
 import Icon from '../components/Icon';
 import { PageHead } from '../components/Section';
 import { certificates, education, experience, interests, positions, profile, skills } from '../data/site';
@@ -23,13 +24,13 @@ export default function About() {
         <PageHead eyebrow="About" title="Hi, I’m Raj.">
           <div className="space-y-4">
             <p>
-              I’m a final-year Mathematics &amp; Computing student at IIT Mandi, focused on software development and deep learning. I build full-stack applications, backend services and desktop tools, taking a problem from requirements and design through implementation, testing and delivery.
+              I’m a final-year Mathematics &amp; Computing student at IIT Mandi. I build web applications, backend services and Linux desktop tools, including the lyrics app VerseFlow and the desktop companion Bolt.
             </p>
             <p>
-              On the deep learning side, I work on computer vision and physics-informed neural networks. My research explores how equations and boundary conditions can shape a model’s architecture; SAGE-PINN and SAFE-PINN are both under review. I also study stochastic models of markets, bringing the same emphasis on problem diagnosis, careful evaluation and working implementations to software and models.
+              My deep learning research uses the equations of fluid motion to train neural networks. In quantitative finance, I’m testing neural-network approximations for superhedging prices and studying price patterns in Indian equities.
             </p>
             <p>
-              Away from the keyboard I read Hindi sahitya and philosophy, watch far too many films, and run or cycle when the Mandi weather allows.
+              Away from the keyboard I read literature and philosophy, watch far too many films, and run or cycle when the Mandi weather allows.
             </p>
           </div>
         </PageHead>
@@ -128,6 +129,10 @@ export default function About() {
             </li>
           ))}
         </ol>
+      </Block>
+
+      <Block id="github" title="GitHub activity">
+        <GitHubActivity />
       </Block>
 
       <Block id="skills" title="Skills">

@@ -8,27 +8,24 @@ export const papers = [
     title:
       'SAGE-PINN: A Singularity-free Axisymmetric Geometry-Encoded Physics-Informed Neural Network for Axisymmetric Multiphysics Flow in Cylindrical Coordinates',
     authors: ['Raj Maurya', 'Joyprakash Akhuli', 'Doyel Pandey'],
-    venue: 'arXiv 2610.10449 · under review at Journal of Computational Physics',
-    year: 2026,
-    status: 'Under review',
+    name: 'SAGE-PINN',
     summary:
-      'PINNs in cylindrical coordinates carry 1/r terms that blow up on the axis. SAGE-PINN removes the singularity by construction.',
+      'We rewrote the flow equations to remove the singularity at the centre of a narrowed artery. Across 40 nanofluid cases, we checked the model against finite-element simulations. In the central operating range, the relative axial-velocity error was within 1.6%.',
     links: { paper: 'https://arxiv.org/abs/2610.10449', pdf: 'https://arxiv.org/pdf/2610.10449' },
-    image: projectFor('sage-pinn').image,
   },
   {
     slug: 'eof-pinn',
     title: 'SAFE-PINN: A Singularity-Free Physics-Informed Neural Network for Electroosmotic Flow in a Cylindrical Nanochannel with Axially Varying Zeta Potential',
     authors: ['Raj Maurya', 'Doyel Pandey', 'Somchai Wongwises'],
-    venue: 'Under review at Physics of Fluids · special issue',
-    year: 2026,
-    status: 'Under review',
+    name: 'SAFE-PINN',
     summary:
-      'PINN for coupled Poisson-Nernst-Planck + Stokes electroosmotic flow with an axially varying wall zeta potential.',
+      'We model how a changing electrical potential along a cylindrical nanochannel wall drives ions and fluid through the channel. The network couples ion transport and fluid flow while keeping the equations well-defined at the centreline.',
     links: {},
-    image: projectFor('eof-pinn').image,
   },
-];
+].map((paper) => {
+  const project = projectFor(paper.slug);
+  return { ...paper, review: project.review, image: project.image };
+});
 
 export const studies = [
   {
@@ -69,13 +66,6 @@ export const studies = [
     kind: 'Quant research',
     year: 2026,
     summary: 'Replication and extension of Biagini, Gonon and Reitsam (2023), with time-zero pricing experiments and reproducibility checks. Dynamic-method validation remains in progress.',
-  },
-  {
-    slug: 'paper-devices',
-    title: 'Paper-based smartphone soil analysis',
-    kind: 'Exploratory research',
-    year: 2026,
-    summary: 'Literature and product review for low-cost paper assays read by a smartphone, with color references and image analysis for soil nutrient screening.',
   },
 ].map((study) => ({
   ...study,
