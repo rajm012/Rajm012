@@ -48,6 +48,20 @@ export const projects = [
     private: false,
   },
   {
+    slug: 's6e11-credit-card',
+    repository: 'S6E11-Credit-Card',
+    title: 'Kaggle S6E11 · Credit-Card Fraud',
+    year: 2026,
+    category: 'AI & ML',
+    featured: true,
+    badge: 'Kaggle · 10th of 3,768',
+    summary:
+      'Fraud detection for Kaggle Playground S6E11. GLMs and shallow trees on in-fold target encodings, combined with public out-of-fold banks in a nested-CV logistic-regression stack. Private ROC AUC 0.94975, 10th of 3,768 teams.',
+    stack: ['Python', 'LightGBM', 'scikit-learn', 'Target encoding'],
+    links: { writeup: 'https://github.com/rajm012/S6E11-Credit-Card/blob/main/notes/discussion_post.md' },
+    private: false,
+  },
+  {
     slug: 'ctaea',
     repository: 'CTAEA-Implementation',
     title: 'C-TAEA Optimisation',
@@ -403,17 +417,6 @@ export const projects = [
     stack: ['React', 'Vite', 'Tailwind CSS', 'Vercel'],
     links: { demo: 'https://rajm012.vercel.app' },
     private: false,
-  },
-  {
-    slug: 'resumes',
-    repository: 'resumes',
-    title: 'Résumé Sources',
-    year: 2026,
-    category: 'Tools',
-    summary:
-      'A private repository for résumé source documents. The current public résumé is available through this portfolio.',
-    stack: ['LaTeX'],
-    private: true,
   },
   {
     slug: 'quant-finance',

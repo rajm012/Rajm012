@@ -36,13 +36,13 @@ export const now = [
 
 export const experience = [
   {
-    role: 'Software Development Intern',
-    org: 'Pinch',
+    role: 'Software Engineering Intern',
+    org: 'Pinch (Addpinch Technologies)',
     period: 'May — Jul 2026',
     points: [
-      'Shipped and tested production features for a React Native app with an Express + GraphQL backend in an agile team.',
-      'Translated product requirements into scoped, reviewable delivery increments.',
-      'Validated releases with design and QA, documenting edge cases before handoff.',
+      'Migrated the guest-list and event-chat interfaces and built reusable React Native category components.',
+      'Fixed iOS state updates for AI-description editing and implemented the single-attendee frontend logic.',
+      'Tested the app end to end, documented reproducible bugs, and delivered changes through reviewed pull requests.',
     ],
   },
   {
@@ -50,29 +50,30 @@ export const experience = [
     org: 'IIT Mandi, with Dr. Doyel Pandey',
     period: '2026 — now',
     points: [
-      'First author of SAGE-PINN (arXiv 2610.10449), a singularity-free PINN for axisymmetric multiphysics flow, under review at Journal of Computational Physics since 8 October 2026.',
-      'Co-author of SAFE-PINN for electroosmotic flow in nanochannels, under review at Physics of Fluids since 30 October 2026.',
+      'First author of SAGE-PINN (arXiv 2610.10449), a singularity-free, geometry-encoded PINN for nanofluid flow and heat transfer in a stenosed artery, compared against 40 COMSOL cases. Under review at Journal of Computational Physics since 8 October 2026.',
+      'First author of SAFE-PINN, which couples flow, ion transport and electric potential in cylindrical nanochannels with exact boundary formulations, checked with 32-case parameter sweeps. Under review at Physics of Fluids (Special Issue) since 30 October 2026.',
     ],
   },
   {
-    role: 'Teaching Assistant — Software Development with AI',
+    role: 'Teaching Assistant (part-time)',
     org: 'Himshikhar, IIT Mandi',
     period: 'May — Jul 2026',
     points: [
-      'Mentored undergraduate cohorts and ran labs on building software with AI tools.',
-      'Supported course delivery and assessment under fixed deadlines while managing concurrent student groups.',
+      'Mentored undergraduate students and explained course concepts.',
+      'Supported course delivery and assessment.',
     ],
   },
   {
     role: 'Research Intern — Computational complexity',
     org: 'IIT Mandi',
     period: 'Dec 2024 — Jan 2025',
-    points: ['Studied NP-completeness, complexity classes and formal reductions, and approximation strategies.'],
+    points: ['Studied NP-completeness and formal reductions; formulated and encoded selected problems.'],
   },
 ];
 
 export const achievements = [
   { title: 'AMEX CodeStreet 2026 — Finalist', detail: 'Top 6 teams nationally with JourneySync, a real-time journey-stitching platform.' },
+  { title: 'Kaggle Playground S6E11 — 10th of 3,768', detail: 'Credit-card fraud detection, private ROC AUC 0.94975 with a nested-CV logistic-regression stack.' },
   { title: 'Two deep learning papers under review', detail: 'SAGE-PINN at Journal of Computational Physics and SAFE-PINN at Physics of Fluids.' },
   { title: 'C-TAEA replication', detail: 'Full re-implementation of an IEEE TEVC constrained multi-objective algorithm.' },
   { title: 'Portable oxygen concentrator', detail: 'IoT-enabled prototype for low-resource settings.' },
@@ -82,23 +83,26 @@ export const education = [
   {
     school: 'Indian Institute of Technology Mandi',
     degree: 'B.Tech, Mathematics and Computing',
-    period: '2023 — 2027',
-    detail: 'CGPA 8.73 / 10',
+    period: 'Aug 2023 — May 2027 (expected)',
+    detail: 'CGPA 8.73 / 10 (through Sem VI)',
     courses: [
-      'Data Structures & Algorithms',
-      'Machine Learning',
-      'Deep Learning',
-      'Linear Algebra',
-      'ODEs & PDEs',
-      'Probability & Statistics',
-      'Optimization',
-      'Mathematical Modelling',
+      'Design of Algorithms',
+      'Data Structures',
+      'Databases',
+      'Software Engineering',
       'Computer Networks',
-      'Quantitative Finance',
-      'Computational Finance',
-      'Financial Engineering',
-      'Fluid Mechanics',
+      'Computer Organization',
+      'Deep Learning',
+      'Data Science',
       'Data Mining',
+      'Probability & Statistics',
+      'Linear Algebra',
+      'Mathematical Programming',
+      'Numerical Analysis',
+      'Graph Theory',
+      'ODEs & PDEs',
+      'Quantitative Finance',
+      'Financial Engineering (ongoing)',
     ],
   },
   {
@@ -119,11 +123,11 @@ export const positions = [{ role: 'Core Member', org: 'Research Society, IIT Man
 
 export const skills = [
   { group: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'C++', 'Bash', 'SQL'] },
-  { group: 'ML & DL', items: ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'OpenCV'] },
-  { group: 'Mathematical modelling', items: ['PINNs', 'ODEs / PDEs', 'SDEs', 'Fokker–Planck', 'Optimization', 'Stochastic modelling'] },
-  { group: 'Scientific & quant', items: ['NumPy / SciPy', 'COMSOL Multiphysics', 'MATLAB', 'Qiskit', 'pymoo', 'yfinance'] },
-  { group: 'Web & backend', items: ['React', 'Next.js', 'React Native', 'Node.js', 'Express', 'GraphQL', 'FastAPI', 'Flask'] },
-  { group: 'Data & infra', items: ['PostgreSQL', 'Supabase', 'MongoDB', 'Docker', 'Git', 'Linux', 'Vercel'] },
+  { group: 'ML & DL', items: ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'OpenCV', 'pandas', 'LightGBM'] },
+  { group: 'Mathematical modelling', items: ['PINNs', 'ODEs / PDEs', 'SDEs', 'Fokker–Planck', 'Monte Carlo', 'Optimization', 'Evolutionary algorithms'] },
+  { group: 'Scientific & quant', items: ['NumPy / SciPy', 'COMSOL Multiphysics', 'MATLAB', 'LaTeX', 'Qiskit', 'pymoo', 'yfinance'] },
+  { group: 'Web & backend', items: ['React', 'Next.js', 'React Native', 'Node.js', 'Express', 'GraphQL', 'FastAPI', 'Socket.IO', 'WebSockets'] },
+  { group: 'Data & infra', items: ['PostgreSQL', 'Supabase', 'MongoDB', 'Redis', 'Docker', 'Git', 'Linux', 'Vercel'] },
 ];
 
 export const certificates = [
