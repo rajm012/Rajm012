@@ -1,6 +1,7 @@
 import portrait from '../assets/portrait.webp';
 import GitHubActivity from '../components/GitHubActivity';
 import Icon from '../components/Icon';
+import OrgLine from '../components/OrgLine';
 import { PageHead } from '../components/Section';
 import { certificates, education, experience, interests, positions, profile, skills } from '../data/site';
 import { useTitle } from '../lib/hooks';
@@ -80,7 +81,7 @@ export default function About() {
             <li key={e.role} className="grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-6">
               <div>
                 <h3 className="font-sans text-base font-semibold leading-snug">{e.role}</h3>
-                <p className="text-sm text-muted">{e.org}</p>
+                <p className="text-sm text-muted"><OrgLine org={e.org} link={e.orgLink} /></p>
                 <ul className="mt-2 space-y-1.5">
                   {e.points.map((pt) => (
                     <li key={pt} className="relative pl-4 text-[14.5px] text-muted before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-subtle">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import portrait from '../assets/portrait.webp';
 import Icon from '../components/Icon';
+import OrgLine from '../components/OrgLine';
 import ProjectCard from '../components/ProjectCard';
 import { SectionHead } from '../components/Section';
 import { socials } from '../data/nav';
@@ -126,7 +127,7 @@ export default function Home() {
                 <span className="absolute -left-[4.5px] top-2 h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
                 <p className="font-mono text-[11px] text-muted">{e.period}</p>
                 <h3 className="mt-1 font-sans text-[15.5px] font-semibold leading-snug">{e.role}</h3>
-                <p className="text-sm text-muted">{e.org}</p>
+                <p className="text-sm text-muted"><OrgLine org={e.org} link={e.orgLink} /></p>
               </li>
             ))}
           </ol>

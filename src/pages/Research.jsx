@@ -3,7 +3,7 @@ import { ongoingResearch } from '../data/projects';
 import Icon from '../components/Icon';
 import { PageHead } from '../components/Section';
 import { interestsResearch, papers, studies } from '../data/research';
-import { profile } from '../data/site';
+import { people, profile } from '../data/site';
 import { useTitle } from '../lib/hooks';
 
 const bibtex = `@article{maurya2026sagepinn,
@@ -17,7 +17,13 @@ function Authors({ list }) {
   return list.map((a, i) => (
     <span key={a}>
       {i > 0 && ', '}
-      <span className={a === profile.name ? 'font-medium text-fg' : ''}>{a}</span>
+      {people[a] ? (
+        <a href={people[a]} target="_blank" rel="noopener noreferrer" className="link">
+          {a}
+        </a>
+      ) : (
+        <span className={a === profile.name ? 'font-medium text-fg' : ''}>{a}</span>
+      )}
     </span>
   ));
 }

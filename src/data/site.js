@@ -34,6 +34,11 @@ export const now = [
   },
 ];
 
+// Co-authors with a personal page; their names are linked wherever author lists appear.
+export const people = {
+  'Doyel Pandey': 'https://sites.google.com/view/doyelpandey/home',
+};
+
 export const experience = [
   {
     role: 'Software Engineering Intern',
@@ -48,6 +53,7 @@ export const experience = [
   {
     role: 'Deep Learning Research — Physics-informed models',
     org: 'IIT Mandi, with Dr. Doyel Pandey',
+    orgLink: { text: 'Dr. Doyel Pandey', href: 'https://sites.google.com/view/doyelpandey/home' },
     period: '2026 — now',
     points: [
       'First author of SAGE-PINN (arXiv 2610.10449), a singularity-free, geometry-encoded PINN for nanofluid flow and heat transfer in a stenosed artery, compared against 40 COMSOL cases. Under review at Journal of Computational Physics since 8 October 2026.',
