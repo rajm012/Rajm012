@@ -10,7 +10,7 @@ Final-year Mathematics & Computing student at IIT Mandi. I build software, use n
 
 ## Research
 
-With [Dr. Doyel Pandey](https://sites.google.com/view/doyelpandey/home) at IIT Mandi, I work on physics-informed neural networks that learn flow from the governing equations alone, with no simulation data.
+With [Dr. Doyel Pandey](https://sites.google.com/view/doyelpandey/home) at IIT Mandi, I am working on physics-informed neural networks that learn flow from the governing equations alone, with no simulation data.
 
 - **[SAGE-PINN](https://arxiv.org/abs/2610.10449)**: nanofluid flow and heat transfer in a narrowed artery. We removed the singularity at the artery's centre; axial velocity is within 1.6% of finite-element results. *Under review, Journal of Computational Physics.*
 - **SAFE-PINN**: electroosmotic flow in cylindrical nanochannels. *Under review, Physics of Fluids.*
