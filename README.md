@@ -1,4 +1,4 @@
-# Hi, I’m Raj Maurya
+# Hi, I’m Raj
 
 <a href="https://github.com/rajm012/Desktop-Buddy">
   <img align="right" src="public/projects/desktop-buddy/bolt-dance.png" width="100" alt="Bolt dancing, one of the poses from my Linux app Desktop Buddy" />
