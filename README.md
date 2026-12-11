@@ -8,6 +8,18 @@ Final-year Mathematics & Computing student at IIT Mandi. I build software, use n
 
 [Portfolio](https://rajm012.vercel.app/) · [Résumé](https://rajm012.vercel.app/Raj-Maurya-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/raj-maurya-271b32237/) · [Email](mailto:rajmahimaurya@gmail.com)
 
+## Available for contract work
+
+I take on part-time, remote projects. Things I have built and shipped:
+
+- **Web apps and dashboards:** Next.js, React, TypeScript. See [MovieFlix](https://cine-phile-sable.vercel.app), a ticket-booking app with Razorpay payments, and [NetSentinel](https://net-sentinel-three.vercel.app).
+- **Mobile apps:** React Native, Expo and GraphQL. I shipped features to a production event app during my internship at Pinch.
+- **APIs and backends:** FastAPI, Express, PostgreSQL, Redis, Docker. [JourneySync](https://github.com/rajm012/JourneySync) came in the top 6 at AMEX CodeStreet 2026.
+- **Machine learning and data:** PyTorch, scikit-learn, gradient boosting. I placed [10th of 3,768](https://github.com/rajm012/S6E11-Credit-Card) in a Kaggle fraud-detection competition.
+- **Scientific computing:** physics-informed neural networks, PDE and ODE models, COMSOL.
+
+To start a project, [email me](mailto:rajmahimaurya@gmail.com) with what you need and your timeline.
+
 ## Research
 
 With [Dr. Doyel Pandey](https://sites.google.com/view/doyelpandey/home) at IIT Mandi, I am working on physics-informed neural networks that learn flow from the governing equations alone, with no simulation data.
